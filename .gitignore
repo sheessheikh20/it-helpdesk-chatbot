@@ -30,3 +30,8 @@ Thumbs.db
 dist/
 build/
 
+# Local demo & screenshots
+demo/
+screenshots/
+SCREENSHOTS.md
+
