@@ -1,0 +1,262 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hello", "hi", "hey", "good morning", "good afternoon", "good evening", "howdy", "what's up", "greetings", "hi there", "hello there"],
+      "responses": [
+        "Hey! What IT issue can I help you with?",
+        "Hi there! What's going on with your computer?",
+        "Hello! Describe your problem and I'll try to help."
+      ],
+      "follow_ups": ["What's the issue?", "Is it hardware or software?", "Network problem?"]
+    },
+    {
+      "tag": "farewell",
+      "patterns": ["bye", "goodbye", "see you", "see ya", "later", "take care", "exit", "quit", "done", "that's all", "thanks bye"],
+      "responses": [
+        "Goodbye! Feel free to come back if anything else comes up.",
+        "See you! Hope that sorted things out.",
+        "Take care!"
+      ],
+      "follow_ups": []
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thank you", "thanks", "thank you so much", "thanks a lot", "much appreciated", "ty", "cheers", "great help", "you helped", "perfect"],
+      "responses": [
+        "Happy to help!",
+        "Glad that worked. Let me know if anything else comes up.",
+        "No problem at all!"
+      ],
+      "follow_ups": ["Anything else I can help with?"]
+    },
+    {
+      "tag": "wifi_not_working",
+      "patterns": [
+        "wifi not working", "wifi issue", "no internet", "can't connect to internet", "internet down",
+        "no wifi", "wifi disconnected", "losing internet", "wifi keeps dropping", "internet not working",
+        "network not working", "can't access internet", "no network", "wifi problem", "internet problem"
+      ],
+      "responses": [
+        "Here are the usual steps to fix a Wi-Fi issue:\n\n1. **Restart your router** — unplug it for 30 seconds, then plug it back in.\n2. **Toggle Wi-Fi off and on** on your device.\n3. **Forget and reconnect** — open Wi-Fi settings, forget the network, then reconnect.\n4. **Check if other devices are affected** — if yes, it's probably the router or ISP.\n5. **Flush DNS** — open Command Prompt and run: `ipconfig /flushdns`\n6. **Run the Windows troubleshooter** — Settings → System → Troubleshoot → Internet Connections.\n\nDid any of that help?"
+      ],
+      "follow_ups": ["Is the router light blinking normally?", "Are other devices also affected?", "Have you tried restarting your device?"]
+    },
+    {
+      "tag": "slow_computer",
+      "patterns": [
+        "computer is slow", "pc is slow", "laptop is slow", "slow computer", "slow pc", "slow laptop",
+        "computer running slow", "pc running slow", "computer lagging", "pc freezing", "laptop freezing",
+        "computer hangs", "pc hangs", "slow performance", "computer performance", "takes long to load",
+        "takes forever to boot", "slow to boot"
+      ],
+      "responses": [
+        "A few things that usually speed things up:\n\n1. **Restart your PC** — this alone clears a lot of junk.\n2. **Check Task Manager** (`Ctrl + Shift + Esc`) — look for anything eating CPU or memory.\n3. **Disable startup programs** — Task Manager → Startup tab → disable what you don't need.\n4. **Run Disk Cleanup** — search for it in the Start menu and clean up temp files.\n5. **Check for malware** — run a quick scan with Windows Defender.\n6. **Free up disk space** — you want at least 10–15% free on your main drive.\n\nWhich of these would you like help with?"
+      ],
+      "follow_ups": ["How much RAM does your PC have?", "Is your hard drive nearly full?", "Did this start after installing something?"]
+    },
+    {
+      "tag": "forgot_password",
+      "patterns": [
+        "forgot password", "can't login", "locked out", "reset password", "password reset",
+        "forgot my password", "can't remember password", "account locked", "login problem",
+        "can't sign in", "password not working", "wrong password", "change password"
+      ],
+      "responses": [
+        "Depends on what account it is:\n\n**Windows login:**\n1. Click 'Forgot PIN' on the login screen.\n2. Verify via your Microsoft account email.\n3. Follow the reset link.\n\n**Work/company account:**\n1. Contact your IT admin.\n2. They'll reset it and give you a temporary password.\n\n**Website or app:**\n1. Use the 'Forgot Password' link.\n2. Check your inbox — and spam folder!\n\nWhat account is this for?"
+      ],
+      "follow_ups": ["Is this for Windows or an app?", "Do you have access to your registered email?", "Is it a work account?"]
+    },
+    {
+      "tag": "blue_screen",
+      "patterns": [
+        "blue screen", "bsod", "blue screen of death", "screen turned blue", "computer crashed with blue screen",
+        "blue screen error", "stop error", "system crash", "windows crash", "computer keeps crashing"
+      ],
+      "responses": [
+        "BSODs are annoying but usually fixable. Here's what to try:\n\n1. **Note the error code** — it shows something like `KERNEL_SECURITY_CHECK_FAILURE`.\n2. **Restart your PC** — many BSODs are one-off events.\n3. **Check recent changes** — did you install new software or hardware recently?\n4. **Update drivers** — especially GPU and chipset drivers.\n5. **Run a memory test** — search 'Windows Memory Diagnostic' in the Start menu.\n6. **Run SFC scan** — open CMD as admin and type: `sfc /scannow`\n\nWhat error code did it show?"
+      ],
+      "follow_ups": ["What was the error code?", "When did it first happen?", "Did you install new hardware recently?"]
+    },
+    {
+      "tag": "printer_issues",
+      "patterns": [
+        "printer not working", "printer issue", "can't print", "printer offline", "printer error",
+        "print job stuck", "printer not printing", "printer problem", "setup printer", "install printer",
+        "printer won't print", "document stuck in queue"
+      ],
+      "responses": [
+        "Let's sort out your printer:\n\n1. **Make sure it's on** and has paper and ink.\n2. **Check the cable or Wi-Fi connection**.\n3. **Clear the print queue** — Control Panel → Devices and Printers → right-click your printer → See what's printing → cancel all.\n4. **Restart the Print Spooler** — open CMD as admin and run:\n   ```\n   net stop spooler\n   net start spooler\n   ```\n5. **Reinstall the printer** — remove it and add it back.\n6. **Get the latest driver** from the manufacturer's website.\n\nIs it connected via USB or Wi-Fi?"
+      ],
+      "follow_ups": ["Is the printer showing as Offline?", "Any error lights on the printer?", "What brand and model is it?"]
+    },
+    {
+      "tag": "virus_malware",
+      "patterns": [
+        "virus", "malware", "computer virus", "got a virus", "my computer has a virus", "ransomware",
+        "spyware", "computer infected", "pop up ads", "suspicious program", "computer hacked",
+        "weird behavior", "computer acting strange", "trojans", "phishing"
+      ],
+      "responses": [
+        "If you think there's malware, here's what to do:\n\n**Right now:**\n1. **Disconnect from the internet** to stop it spreading.\n2. Don't click anything suspicious.\n3. Don't pay any ransom — it rarely helps.\n\n**Scan and clean:**\n4. Run **Windows Defender** (full scan via Windows Security).\n5. Download and run **Malwarebytes** (the free version works fine).\n6. Uninstall any programs you don't recognise.\n\n**After cleaning:**\n7. Change your passwords from a clean device.\n8. Enable two-factor authentication on important accounts.\n\nIf you think it's ransomware, contact IT immediately and don't turn the PC off."
+      ],
+      "follow_ups": ["Are you seeing pop-up ads constantly?", "Do you recognise all the programs running?", "Has your browser homepage changed?"]
+    },
+    {
+      "tag": "software_installation",
+      "patterns": [
+        "install software", "how to install", "software not installing", "installation failed", "can't install program",
+        "setup not working", "installation error", "program won't install", "how do I install", "install application",
+        "download software", "software setup"
+      ],
+      "responses": [
+        "A few things that help with software installation:\n\n**Before you install:**\n- Download only from the official website.\n- Check the system requirements.\n- Temporarily disable antivirus if it's blocking the installer.\n\n**Installing:**\n- Right-click the installer → Run as Administrator.\n- Choose Custom Install to avoid extra bundled software.\n\n**If it's failing:**\n- Make sure you have enough disk space (at least 2× the app size free).\n- Re-download the installer — the file might be corrupted.\n- Try running in Safe Mode if normal mode keeps failing.\n\nWhat software are you trying to install and what error are you seeing?"
+      ],
+      "follow_ups": ["What error message are you getting?", "Are you on Windows 10 or 11?", "Do you have admin rights on this machine?"]
+    },
+    {
+      "tag": "email_issues",
+      "patterns": [
+        "email not working", "can't send email", "email problem", "outlook not working", "can't receive email",
+        "email account issue", "email login problem", "email not loading", "setup email", "configure email",
+        "emails not syncing", "email attachment issue"
+      ],
+      "responses": [
+        "Let's figure out the email issue:\n\n**Can't send or receive:**\n1. Check your internet connection.\n2. Look in Outbox, Junk, and Spam folders.\n3. Verify your server settings (SMTP/IMAP) with your provider.\n4. Check if your mailbox is full.\n\n**Outlook-specific:**\n5. Press F9 to force a send/receive.\n6. Make sure Outlook isn't in Work Offline mode (Send/Receive tab).\n7. Try repairing Outlook: Control Panel → Programs → Office → Change → Repair.\n\n**General:**\n8. Clear browser cache if you're using webmail.\n9. Try a different browser.\n\nWhich email client are you using?"
+      ],
+      "follow_ups": ["Are you using Outlook, Gmail, or something else?", "Any specific error message?", "Can you log in through the browser?"]
+    },
+    {
+      "tag": "battery_issues",
+      "patterns": [
+        "battery draining fast", "battery not charging", "laptop battery problem", "battery issue",
+        "battery dies quickly", "low battery", "battery not lasting", "laptop won't charge",
+        "charger not working", "battery health", "battery percentage dropping",
+        "not charging", "laptop not charging", "plugged in not charging"
+      ],
+      "responses": [
+        "Battery draining too fast or not charging — here's what to check:\n\n**If it's draining fast:**\n1. Lower screen brightness — it's the biggest drain.\n2. Enable Battery Saver mode.\n3. Turn off Bluetooth and Wi-Fi when you're not using them.\n4. Close background apps (check Task Manager for high power usage).\n\n**If it's not charging:**\n5. Try a different power outlet.\n6. Check the charging port for dust or damage.\n7. Try a different charger if you have one.\n8. Update battery drivers via Device Manager → Batteries.\n\n**Check battery health:**\nOpen CMD as admin and run: `powercfg /batteryreport` — it generates a detailed report."
+      ],
+      "follow_ups": ["How old is the laptop?", "Does it charge when powered off?", "Are you using the original charger?"]
+    },
+    {
+      "tag": "screen_issues",
+      "patterns": [
+        "screen flickering", "monitor not working", "black screen", "screen problem", "display issue",
+        "no display", "monitor flickering", "screen goes black", "display not working", "monitor black",
+        "screen resolution problem", "display resolution", "screen too bright", "screen too dark"
+      ],
+      "responses": [
+        "Here's how to troubleshoot screen and display problems:\n\n**Black screen:**\n1. Press `Windows + Ctrl + Shift + B` to reset the graphics driver.\n2. Check that the monitor cable is firmly plugged in on both ends.\n3. Try a different cable or port (HDMI, DisplayPort, VGA).\n\n**Screen flickering:**\n4. Update your GPU drivers.\n5. Check the refresh rate: right-click Desktop → Display Settings → Advanced display.\n6. Try changing it to 60Hz if it's set higher.\n\n**Resolution wrong:**\n7. Right-click Desktop → Display Settings → Resolution → set to Recommended.\n\n**Multiple monitors:**\n8. Press `Windows + P` to switch between display modes.\n\nIs this a laptop screen or an external monitor?"
+      ],
+      "follow_ups": ["Laptop screen or external monitor?", "Did this start after a Windows update?", "Have you tried a different monitor?"]
+    },
+    {
+      "tag": "keyboard_mouse",
+      "patterns": [
+        "keyboard not working", "mouse not working", "keyboard problem", "mouse problem",
+        "keys not working", "mouse not responding", "keyboard unresponsive", "mouse cursor frozen",
+        "wireless keyboard not working", "wireless mouse not working", "usb keyboard", "usb mouse",
+        "mouse lagging", "keyboard typing wrong characters"
+      ],
+      "responses": [
+        "Let's fix your keyboard or mouse:\n\n**USB device:**\n1. Unplug and try a different USB port.\n2. Test on another computer to rule out a hardware fault.\n3. Check Device Manager for any error symbols.\n4. Update or reinstall the driver from Device Manager.\n\n**Wireless device:**\n5. Replace the batteries.\n6. Remove the USB dongle, wait 10 seconds, plug it back in.\n7. Move closer to the receiver.\n\n**Typing wrong characters:**\n8. Check your input language in the taskbar — make sure the correct keyboard layout is selected.\n\nIs it wired or wireless?"
+      ],
+      "follow_ups": ["Wired or wireless?", "Does it work on another computer?", "Have you tried different USB ports?"]
+    },
+    {
+      "tag": "storage_space",
+      "patterns": [
+        "disk full", "not enough space", "low disk space", "hard drive full", "storage full",
+        "need more space", "clear disk space", "free up space", "disk space problem",
+        "c drive full", "storage almost full", "out of disk space"
+      ],
+      "responses": [
+        "Here's how to free up space on Windows:\n\n**Quick wins:**\n1. Empty the Recycle Bin.\n2. Run Disk Cleanup — search for it in the Start menu, and also click 'Clean up system files'.\n3. Delete files from your Downloads folder that you no longer need.\n\n**Automatic cleanup:**\n4. Settings → System → Storage → turn on Storage Sense.\n\n**Find what's taking the most space:**\n5. Download **WinDirStat** (free) — it shows a visual breakdown of your storage.\n\n**More options:**\n6. Uninstall programs you don't use: Settings → Apps.\n7. Move files to an external drive or cloud storage (OneDrive, Google Drive).\n8. Clear temp files: press `Win + R`, type `%temp%`, and delete everything.\n\nHow much free space do you have left?"
+      ],
+      "follow_ups": ["How much space is left?", "What's the total drive size?", "Have you done a Windows update recently?"]
+    },
+    {
+      "tag": "sound_issues",
+      "patterns": [
+        "no sound", "audio not working", "sound problem", "speakers not working", "headphones not working",
+        "volume not working", "sound disappeared", "audio issue", "microphone not working", "mic problem",
+        "sound too quiet", "audio cuts out", "no audio output"
+      ],
+      "responses": [
+        "Let's get your audio working again:\n\n**No sound at all:**\n1. Right-click the speaker icon in the taskbar → Open Volume Mixer — check nothing is muted.\n2. Right-click the speaker icon → Sounds → Playback tab — make sure the right device is set as default.\n3. Plug in headphones and unplug them — sometimes this triggers detection.\n4. Run the Audio Troubleshooter: Settings → Troubleshoot → Playing Audio.\n\n**Driver issue:**\n5. Device Manager → Sound, video and game controllers → right-click your audio device → Update driver.\n6. Or try uninstalling it and restarting — Windows will reinstall it.\n\n**Microphone not working:**\n7. Settings → Privacy → Microphone → make sure apps are allowed to use it.\n8. Check it's set as the Default Recording Device in Sound settings.\n\nAre you using speakers, headphones, or HDMI audio?"
+      ],
+      "follow_ups": ["Speakers or headphones?", "Is there a red X on the volume icon?", "Did this start after a Windows update?"]
+    },
+    {
+      "tag": "windows_update",
+      "patterns": [
+        "windows update", "update problem", "windows not updating", "update error", "update stuck",
+        "windows update failed", "update taking too long", "how to update windows", "pending updates",
+        "update loop", "update keeps failing"
+      ],
+      "responses": [
+        "Windows Update issues are common. Here's what to try:\n\n1. **Check for updates** — Settings → Windows Update → Check for updates.\n2. **Run the troubleshooter** — Settings → Troubleshoot → Windows Update.\n3. **Clear the update cache:**\n   - Open CMD as admin\n   - Run `net stop wuauserv` then `net stop bits`\n   - Delete the contents of `C:\\Windows\\SoftwareDistribution\\Download`\n   - Run `net start wuauserv` then `net start bits`\n4. **Run SFC and DISM:**\n   - `sfc /scannow`\n   - `DISM /Online /Cleanup-Image /RestoreHealth`\n5. **If it's stuck** — wait at least 2 hours before giving up. Try restarting; it usually picks back up.\n6. **Rollback** — Settings → Windows Update → Update history → Uninstall updates.\n\nWhat error code is it showing?"
+      ],
+      "follow_ups": ["What error code is it showing?", "How long has it been stuck?", "What Windows version are you on?"]
+    },
+    {
+      "tag": "data_backup",
+      "patterns": [
+        "backup", "how to backup", "lost data", "data recovery", "recover files", "deleted files",
+        "restore files", "backup files", "cloud backup", "data loss", "recover deleted files",
+        "file recovery", "accidental delete"
+      ],
+      "responses": [
+        "Here's how to recover files and set up backups:\n\n**Recovering deleted files:**\n1. Check the **Recycle Bin** first.\n2. Right-click the folder → Restore previous versions (if System Restore is on).\n3. Try the **Windows File Recovery** tool (from the Microsoft Store).\n\n**Setting up backups (do this now!):**\n4. **File History** — Control Panel → File History → turn it on with an external drive.\n5. **OneDrive** — automatically backs up Desktop, Documents, and Pictures (5GB free).\n6. **Google Drive** — 15GB free, easy to set up.\n\n**A good rule of thumb: 3-2-1**\n- 3 copies of important data\n- on 2 different types of storage\n- with 1 copy offsite or in the cloud\n\nDid you delete something recently that you're trying to recover?"
+      ],
+      "follow_ups": ["When was the file last seen?", "Do you have any existing backups?", "Is this on a work or personal computer?"]
+    },
+    {
+      "tag": "chatbot_about",
+      "patterns": [
+        "what can you do", "who are you", "about you", "what are you", "help me", "what do you know",
+        "your capabilities", "what topics", "what can you help with", "what questions", "are you a bot",
+        "are you ai", "chatbot"
+      ],
+      "responses": [
+        "I'm an IT Helpdesk Assistant — a rule-based chatbot that can help you troubleshoot common IT problems.\n\nI can help with things like:\n- Wi-Fi and internet issues\n- Slow computer performance\n- Password resets\n- Blue screen errors\n- Printer problems\n- Virus and malware removal\n- Software installation\n- Email issues\n- Battery, screen, keyboard, and audio problems\n- Disk space and Windows Update\n- Data backup and file recovery\n\nJust describe your problem in plain English and I'll try to help."
+      ],
+      "follow_ups": ["What IT issue can I help you with?", "Hardware or software problem?"]
+    },
+    {
+      "tag": "escalate",
+      "patterns": [
+        "speak to human", "real person", "human agent", "escalate", "talk to someone", "contact support",
+        "need real help", "this didn't help", "not solved", "still not working", "need technician",
+        "on-site support", "physical help"
+      ],
+      "responses": [
+        "No problem — sometimes you need a real person. Here's how to reach IT support:\n\n- **Phone:** 1800-IT-HELP (Mon–Fri, 9AM–6PM)\n- **Email:** itsupport@company.com\n- **Ticket:** helpdesk.company.com/ticket\n\nWhen you raise a ticket, it helps to include:\n- Your name and employee ID\n- Device type and OS version\n- The exact error message (screenshot if you can)\n- Steps you've already tried\n- When the problem started"
+      ],
+      "follow_ups": []
+    },
+    {
+      "tag": "default",
+      "patterns": [],
+      "responses": [
+        "I didn't quite catch that. Try describing your issue differently — for example, 'my wifi isn't working' or 'my computer is slow'.\n\nI can help with Wi-Fi, slow PCs, password resets, printers, viruses, software, email, battery, screen, keyboard, audio, disk space, Windows Update, and data backup.",
+        "Hmm, I'm not sure I understood that. Could you describe the problem more specifically?",
+        "I didn't get that. I work best with IT-related questions — try something like 'printer not working' or 'blue screen error'."
+      ],
+      "follow_ups": ["Is it hardware or software?", "Can you describe the problem in more detail?"]
+    }
+  ],
+  "suggested_questions": [
+    "My Wi-Fi isn't working",
+    "My computer is running very slow",
+    "I forgot my password",
+    "I got a blue screen error",
+    "My printer won't print",
+    "I think I have a virus",
+    "How do I install software?",
+    "My laptop battery drains really fast",
+    "There's no sound from my computer",
+    "What can you help me with?"
+  ]
+}
