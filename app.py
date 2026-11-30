@@ -1,6 +1,3 @@
-# app.py — Flask web server for the IT Helpdesk chatbot
-# Run with: python app.py
-
 from flask import Flask, jsonify, render_template, request
 from chatbot import load_knowledge_base, get_response, get_suggested_questions
 

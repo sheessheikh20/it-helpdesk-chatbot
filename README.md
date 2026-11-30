@@ -70,7 +70,7 @@ python chatbot.py
 
 1. **Preprocessing**: User input is converted to lowercase, extra spaces are collapsed, and most punctuation is removed.
 2. **Intent Matching**: The cleaned input is compared against all patterns in `knowledge_base.json` using RapidFuzz (`token_set_ratio`). If a pattern is an exact substring of the input, a small score bonus is added.
-3. **Response Selection**: If the best score meets the minimum threshold (`55`), the chatbot selects a response from the matched intent, avoiding recently used replies when multiple options exist. Otherwise, it falls back to the `default` intent.
+3. **Response Selection**: If the best score meets the minimum threshold (`65`), the chatbot picks a response from the matched intent, avoiding recently used replies when multiple options exist. Otherwise, it falls back to the `default` intent.
 4. **Display**: The Flask backend serves `templates/index.html` and responds to `/api/chat` requests, while `static/app.js` updates the chat interface without reloading the page.
 
 ## Project Structure

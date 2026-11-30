@@ -1,6 +1,3 @@
-# chatbot.py — Core logic for the IT Helpdesk chatbot
-# Uses fuzzy string matching to map user messages to intents.
-
 import json
 import random
 import re
@@ -10,9 +7,9 @@ from rapidfuzz import fuzz, process
 
 KB_PATH = os.path.join(os.path.dirname(__file__), "knowledge_base.json")
 
-FUZZY_THRESHOLD = 65   # minimum score to consider a match valid
-EXACT_BOOST = 30       # bonus when the matched pattern is a substring of the input
-TOP_N_PATTERNS = 5     # how many candidate patterns RapidFuzz returns
+FUZZY_THRESHOLD = 65
+EXACT_BOOST = 30
+TOP_N_PATTERNS = 5
 
 
 def load_knowledge_base(path=KB_PATH):
@@ -29,14 +26,7 @@ def preprocess(text):
 
 
 def get_best_match(user_input, knowledge_base):
-    """
-    Find the best matching intent for a user message.
-
-    Builds a flat list of (pattern, intent_tag) pairs, runs fuzzy matching
-    via RapidFuzz, and applies a small bonus when the pattern is an exact
-    substring of the input. Returns (tag, score) or (None, 0) if nothing
-    scores above the threshold.
-    """
+    """Match user_input against intent patterns and return (tag, score)."""
     cleaned = preprocess(user_input)
     intents = knowledge_base.get("intents", [])
 
@@ -77,11 +67,7 @@ def get_best_match(user_input, knowledge_base):
 
 
 def get_response(user_input, knowledge_base, conversation_history):
-    """
-    Return a response dict for the given user message.
-
-    Keys: response, follow_ups, intent, confidence, timestamp.
-    """
+    """Return a reply dict with response, follow_ups, intent, confidence, and timestamp."""
     intents = knowledge_base.get("intents", [])
     intent_map = {intent["tag"]: intent for intent in intents}
 
@@ -153,7 +139,7 @@ def get_suggested_questions(knowledge_base, n=6):
 if __name__ == "__main__":
     kb = load_knowledge_base()
     history = []
-    print("IT Helpdesk Assistant — console mode (type 'quit' to exit)\n")
+    print("IT Helpdesk Assistant (console mode, type 'quit' to exit)\n")
 
     while True:
         user_msg = input("You: ").strip()
