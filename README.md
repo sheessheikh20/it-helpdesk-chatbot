@@ -23,12 +23,19 @@ This is a rule-based IT Helpdesk Assistant chatbot built with Python and Flask f
 - JSON (knowledge base storage)
 - pytest (unit testing)
 
+## Prerequisites
+
+- **Python 3.10+** (tested on Python 3.12)
+- **Git** (to clone the repository)
+- Internet access on page load for the Bootstrap 5.3.3 CSS/JS CDN (`cdn.jsdelivr.net`)
+
 ## Installation
 
-1. Open a terminal and navigate to the project folder:
+1. Clone the repository and open the project folder:
 
 ```powershell
-cd intelligent-chatbot
+git clone https://github.com/sheessheikh20/it-helpdesk-chatbot.git
+cd it-helpdesk-chatbot
 ```
 
 2. Create and activate a virtual environment:
